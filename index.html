@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="az" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,9 +7,9 @@
   <meta http-equiv="X-Frame-Options" content="DENY" />
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:;" />
-  <meta name="description" content="Portfolio saytı — Bacarıqlar, layihələr və əlaqə məlumatları" />
-  <title>Portfolio — Ad Soyad</title>
+    content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; object-src 'self';" />
+  <meta name="description" content="Sakhavat Rustamli — Cybersecurity Specialist & Penetration Tester" />
+  <title>Sakhavat Rustamli — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -20,144 +20,133 @@
   <!-- NAVİQASİYA -->
   <nav class="navbar" id="navbar" role="navigation" aria-label="Əsas naviqasiya">
     <div class="nav-container">
-      <a href="#hero" class="nav-logo" aria-label="Baş səhifəyə qayıt">
-        <span class="logo-bracket">&lt;</span>AS<span class="logo-bracket">/&gt;</span>
+      <a href="#hero" class="nav-logo" aria-label="Baş səhifə">
+        <span class="logo-b">&lt;</span>SR<span class="logo-b">/&gt;</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menyu aç/bağla" aria-expanded="false" aria-controls="navMenu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
       <ul class="nav-menu" id="navMenu" role="list">
-        <li><a href="#about" class="nav-link">Haqqımda</a></li>
-        <li><a href="#skills" class="nav-link">Bacarıqlar</a></li>
-        <li><a href="#projects" class="nav-link">Layihələr</a></li>
-        <li><a href="#contact" class="nav-link">Əlaqə</a></li>
+        <li><a href="#about"        class="nav-link">Haqqımda</a></li>
+        <li><a href="#skills"       class="nav-link">Bacarıqlar</a></li>
+        <li><a href="#certificates" class="nav-link">Sertifikatlar</a></li>
+        <li><a href="#projects"     class="nav-link">Layihələr</a></li>
+        <li><a href="#contact"      class="nav-link">Əlaqə</a></li>
       </ul>
+      <div class="nav-end">
+        <button class="theme-btn" id="themeBtn" aria-label="Tema dəyiş" title="Açıq / Tünd rejim"></button>
+        <button class="burger" id="burger" aria-label="Menyu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero" id="hero" aria-label="Giriş bölməsi">
-    <div class="hero-bg-grid" aria-hidden="true"></div>
-    <div class="hero-content">
-      <p class="hero-greeting">Salam, mən</p>
-      <h1 class="hero-name">
-        <span class="name-first">Ad</span>
-        <span class="name-last"> Soyad</span>
-      </h1>
-      <div class="hero-role" aria-label="Peşəm">
-        <span class="role-prefix">&gt;_</span>
-        <span class="role-text" id="roleText"></span>
-        <span class="cursor-blink" aria-hidden="true">|</span>
-      </div>
-      <p class="hero-bio">
-        Rəqəmsal dünyada estetik və funksional həllər yaradan
-        <span class="highlight-green">developer</span> &amp;
-        <span class="highlight-blue">security enthusiast</span>.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">Layihələrimə bax</a>
-        <a href="#contact" class="btn btn-outline">Əlaqə saxla</a>
-      </div>
-      <div class="hero-stats" aria-label="Statistikalar">
-        <div class="stat">
-          <span class="stat-num">3+</span>
-          <span class="stat-label">İl təcrübə</span>
+  <section class="hero" id="hero" aria-label="Giriş">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-wrap">
+      <div class="hero-left" data-animate>
+        <p class="hero-hi">Salam, mən</p>
+        <h1 class="hero-name">Sakhavat<br><span class="accent">Rustamli</span></h1>
+        <div class="hero-role" aria-live="polite">
+          <span class="mono dim">&gt;_&nbsp;</span>
+          <span id="roleText"></span><span class="caret" aria-hidden="true">|</span>
         </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat">
-          <span class="stat-num">20+</span>
-          <span class="stat-label">Layihə</span>
+        <p class="hero-bio">
+          Kibertəhlükəsizlik sahəsindəki dərin biliklərimlə veb tətbiqlərdən tutmuş
+          bulud infrastrukturuna qədər geniş mühitləri test edirəm. Hücum düşüncəsi
+          ilə müdafiə həlləri yaradıram.
+        </p>
+        <div class="hero-btns">
+          <a href="#certificates" class="btn btn-primary">Sertifikatlarıma bax</a>
+          <!-- CV faylınızı assets/cv.pdf kimi repo-ya əlavə edin -->
+          <a href="assets/cv.pdf" target="_blank" rel="noopener" class="btn btn-ghost">
+            CV Yüklə
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
         </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat">
-          <span class="stat-num">10+</span>
-          <span class="stat-label">Müştəri</span>
+        <div class="hero-stats">
+          <div class="hstat"><b>4</b><span>Sertifikat</span></div>
+          <div class="hstat-sep"></div>
+          <div class="hstat"><b>3+</b><span>İl təcrübə</span></div>
+          <div class="hstat-sep"></div>
+          <div class="hstat"><b>20+</b><span>Layihə</span></div>
         </div>
       </div>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="code-card">
-        <div class="code-header">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-          <span class="code-filename">profile.py</span>
-        </div>
-        <pre class="code-body"><code><span class="c-keyword">class</span> <span class="c-class">Developer</span>:
-  <span class="c-keyword">def</span> <span class="c-func">__init__</span>(self):
-    self.name    = <span class="c-str">"Ad Soyad"</span>
-    self.role    = <span class="c-str">"Full-Stack Dev"</span>
-    self.passion = <span class="c-str">"Security"</span>
-    self.coffee  = <span class="c-bool">True</span>  <span class="c-comment"># həmişə</span>
+      <div class="hero-right" data-animate data-animate-delay="2" aria-hidden="true">
+        <div class="term">
+          <div class="term-bar">
+            <span class="td td-r"></span><span class="td td-y"></span><span class="td td-g"></span>
+            <span class="term-name">whoami.sh</span>
+          </div>
+          <pre class="term-body"><code><span class="tc-p">$</span> whoami
+<span class="tc-w">sakhavat rustamli</span>
 
-  <span class="c-keyword">def</span> <span class="c-func">skills</span>(self):
-    <span class="c-keyword">return</span> [
-      <span class="c-str">"Python"</span>, <span class="c-str">"JavaScript"</span>,
-      <span class="c-str">"Cybersecurity"</span>, <span class="c-str">"Linux"</span>
-    ]</code></pre>
+<span class="tc-p">$</span> cat certs.txt
+<span class="tc-g">eJPTv2</span>  <span class="tc-b">CRTA</span>  <span class="tc-r2">WEB-RTA</span>  <span class="tc-o">MCRTA</span>
+
+<span class="tc-p">$</span> cat skills.txt
+<span class="tc-w">web • network • ad • cloud</span>
+
+<span class="tc-p">$</span> <span class="tc-cur">█</span></code></pre>
+        </div>
       </div>
     </div>
-    <div class="scroll-indicator" aria-hidden="true">
-      <div class="scroll-line"></div>
-      <span>Aşağı dayan</span>
-    </div>
+    <a href="#about" class="scroll-arrow" aria-label="Aşağı dayan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
   </section>
 
   <!-- HAQQIMDA -->
-  <section class="about" id="about" aria-labelledby="about-title">
+  <section class="s" id="about" aria-labelledby="h-about">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">01 /</span>
-        <h2 class="section-title" id="about-title">Haqqımda</h2>
+      <div class="s-head" data-animate>
+        <span class="s-tag">01 /</span>
+        <h2 id="h-about">Haqqımda</h2>
       </div>
       <div class="about-grid">
-        <div class="about-image-wrap">
-          <div class="about-image-frame">
-            <div class="about-avatar" aria-label="Profil şəkli">
-              <div class="avatar-initials">AS</div>
-              <div class="avatar-ring"></div>
-              <div class="avatar-ring ring-2"></div>
-            </div>
+        <div class="about-av" data-animate>
+          <div class="av-ring">
+            <div class="av">SR</div>
           </div>
-          <div class="about-badge">
-            <span class="badge-dot"></span>
-            Aktiv — işə açıq
+          <div class="av-badge">
+            <span class="av-dot"></span>Aktiv — işə açıq
           </div>
         </div>
-        <div class="about-content">
-          <h3 class="about-subtitle">Kiməm mən?</h3>
-          <p class="about-text">
-            Mən texnologiya dünyasına aşiq bir developerəm. Hər gün yeni bir şey öyrənmək,
-            mürəkkəb problemləri sadə həllərlə çözmək mənim üçün bir həvəsdən çox —
-            <span class="highlight-green">həyat tərzidir</span>.
+        <div class="about-body" data-animate data-animate-delay="2">
+          <h3 class="about-sub">Kiməm?</h3>
+          <p class="about-p">
+            Penetrasyon testi və red team əməliyyatlarına ixtisaslaşmış kibertəhlükəsizlik
+            mütəxəssisiyəm. <span class="c-g fw6">eJPTv2</span>, <span class="c-b fw6">CRTA</span>,
+            <span class="c-r fw6">WEB-RTA</span> və <span class="c-o fw6">MCRTA</span>
+            sertifikatları ilə veb tətbiqlərdən bulud infrastrukturuna qədər geniş sahəni
+            əhatə edirəm.
           </p>
-          <p class="about-text">
-            Kibertəhlükəsizlik sahəsindəki biliklərim vasitəsilə həm güclü, həm də
-            <span class="highlight-blue">təhlükəsiz</span> tətbiqlər inkişaf etdirirəm.
-            Kali Linux, penetration testing və secure coding — bu sahələrdə aktiv çalışıram.
+          <p class="about-p">
+            Hücum texnikalarını dərindən öyrənməyin ən yaxşı müdafiəni qurmağın yolu
+            olduğuna inanıram. Kali Linux, Burp Suite, Metasploit və bir sıra bulud
+            alətlərini peşəkar səviyyədə istifadə edirəm.
           </p>
-          <div class="about-info-grid">
-            <div class="info-item">
-              <span class="info-label">Yer</span>
-              <span class="info-value">Bakı, Azərbaycan</span>
+          <div class="info-grid">
+            <div class="ig-item">
+              <span class="ig-k">Yer</span>
+              <span class="ig-v">Bakı, Azərbaycan</span>
             </div>
-            <div class="info-item">
-              <span class="info-label">Dillər</span>
-              <span class="info-value">AZ / EN / RU</span>
+            <div class="ig-item">
+              <span class="ig-k">Telefon</span>
+              <a href="tel:+994552821582" class="ig-v ig-a">+994 55 282 15 82</a>
             </div>
-            <div class="info-item">
-              <span class="info-label">Universitet</span>
-              <span class="info-value">Texniki Universitet</span>
+            <div class="ig-item">
+              <span class="ig-k">Email</span>
+              <a href="mailto:sakhavatrustamli@gmail.com" class="ig-v ig-a">sakhavatrustamli@gmail.com</a>
             </div>
-            <div class="info-item">
-              <span class="info-label">Fokusum</span>
-              <span class="info-value">Security + Dev</span>
+            <div class="ig-item">
+              <span class="ig-k">Dillər</span>
+              <span class="ig-v">AZ · EN · RU</span>
             </div>
           </div>
-          <a href="#" class="btn btn-primary" aria-label="CV yüklə">
-            CV yüklə &darr;
+          <!-- CV faylınızı assets/cv.pdf kimi repo-ya əlavə edin -->
+          <a href="assets/cv.pdf" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:2rem;">
+            CV-yə bax &amp; Yüklə
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </a>
         </div>
       </div>
@@ -165,80 +154,79 @@
   </section>
 
   <!-- BACARIQLAR -->
-  <section class="skills" id="skills" aria-labelledby="skills-title">
+  <section class="s s-alt" id="skills" aria-labelledby="h-skills">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">02 /</span>
-        <h2 class="section-title" id="skills-title">Bacarıqlar</h2>
+      <div class="s-head" data-animate>
+        <span class="s-tag">02 /</span>
+        <h2 id="h-skills">Bacarıqlar</h2>
       </div>
-      <div class="skills-grid">
+      <div class="grid4">
 
-        <div class="skill-card" tabindex="0">
-          <div class="skill-icon skill-icon-green" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
+        <div class="sk-card" data-animate data-animate-delay="1">
+          <div class="sk-ico ico-g" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
-          <h3 class="skill-title">Proqramlaşdırma</h3>
-          <ul class="skill-list" role="list">
-            <li><span class="skill-dot"></span>Python</li>
-            <li><span class="skill-dot"></span>JavaScript / TypeScript</li>
-            <li><span class="skill-dot"></span>PHP</li>
-            <li><span class="skill-dot"></span>C / C++</li>
-            <li><span class="skill-dot"></span>Bash Scripting</li>
+          <h3 class="sk-name">Web Tətbiq<br>Təhlükəsizliyi</h3>
+          <p class="sk-cert">WEB-RTA · eJPTv2</p>
+          <ul class="sk-list">
+            <li>OWASP Top 10</li>
+            <li>SQL Injection (manual &amp; auto)</li>
+            <li>XSS / CSRF / SSRF / XXE</li>
+            <li>Burp Suite Pro</li>
+            <li>API Penetration Testing</li>
+            <li>Authentication Bypass</li>
+            <li>FFUF / Nuclei / Fuzzing</li>
           </ul>
         </div>
 
-        <div class="skill-card" tabindex="0">
-          <div class="skill-icon skill-icon-blue" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
+        <div class="sk-card" data-animate data-animate-delay="2">
+          <div class="sk-ico ico-b" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
           </div>
-          <h3 class="skill-title">Kibertəhlükəsizlik</h3>
-          <ul class="skill-list" role="list">
-            <li><span class="skill-dot"></span>Penetration Testing</li>
-            <li><span class="skill-dot"></span>Web Application Security</li>
-            <li><span class="skill-dot"></span>Network Security</li>
-            <li><span class="skill-dot"></span>OSINT</li>
-            <li><span class="skill-dot"></span>CTF Competitions</li>
+          <h3 class="sk-name">Şəbəkə<br>Sızma Testi</h3>
+          <p class="sk-cert">eJPTv2</p>
+          <ul class="sk-list">
+            <li>Nmap &amp; Port Scanning</li>
+            <li>Metasploit Framework</li>
+            <li>Vulnerability Assessment</li>
+            <li>Pivoting &amp; Tunneling</li>
+            <li>Password Attacks (Hydra)</li>
+            <li>Service Enumeration</li>
+            <li>Reporting &amp; Documentation</li>
           </ul>
         </div>
 
-        <div class="skill-card" tabindex="0">
-          <div class="skill-icon skill-icon-beige" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
+        <div class="sk-card" data-animate data-animate-delay="3">
+          <div class="sk-ico ico-p" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
-          <h3 class="skill-title">Web &amp; Framework</h3>
-          <ul class="skill-list" role="list">
-            <li><span class="skill-dot"></span>React / Vue.js</li>
-            <li><span class="skill-dot"></span>Flask / FastAPI</li>
-            <li><span class="skill-dot"></span>Node.js / Express</li>
-            <li><span class="skill-dot"></span>PostgreSQL / MySQL</li>
-            <li><span class="skill-dot"></span>Docker / Linux</li>
+          <h3 class="sk-name">Active Directory<br>&amp; Red Team</h3>
+          <p class="sk-cert">CRTA</p>
+          <ul class="sk-list">
+            <li>AD Exploitation</li>
+            <li>Lateral Movement</li>
+            <li>Credential Harvesting</li>
+            <li>Kerberos Attacks</li>
+            <li>BloodHound / PowerView</li>
+            <li>RDP / WinRM Remoting</li>
+            <li>Data Exfiltration</li>
           </ul>
         </div>
 
-        <div class="skill-card" tabindex="0">
-          <div class="skill-icon skill-icon-green" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
+        <div class="sk-card" data-animate data-animate-delay="4">
+          <div class="sk-ico ico-o" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
           </div>
-          <h3 class="skill-title">Alətlər</h3>
-          <ul class="skill-list" role="list">
-            <li><span class="skill-dot"></span>Burp Suite / Metasploit</li>
-            <li><span class="skill-dot"></span>Nmap / Wireshark</li>
-            <li><span class="skill-dot"></span>Git / GitHub</li>
-            <li><span class="skill-dot"></span>VS Code / Vim</li>
-            <li><span class="skill-dot"></span>Kali Linux</li>
+          <h3 class="sk-name">Cloud<br>Təhlükəsizliyi</h3>
+          <p class="sk-cert">MCRTA</p>
+          <ul class="sk-list">
+            <li>AWS IAM Exploitation</li>
+            <li>Azure RBAC Attacks</li>
+            <li>GCP Security</li>
+            <li>S3 Misconfiguration</li>
+            <li>Cloud Reconnaissance</li>
+            <li>Cloud Privilege Escalation</li>
+            <li>Cloud Data Exfiltration</li>
           </ul>
         </div>
 
@@ -246,145 +234,132 @@
     </div>
   </section>
 
-  <!-- LAYİHƏLƏR -->
-  <section class="projects" id="projects" aria-labelledby="projects-title">
+  <!-- SERTİFİKATLAR -->
+  <section class="s" id="certificates" aria-labelledby="h-certs">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">03 /</span>
-        <h2 class="section-title" id="projects-title">Layihələr</h2>
+      <div class="s-head" data-animate>
+        <span class="s-tag">03 /</span>
+        <h2 id="h-certs">Sertifikatlar</h2>
+        <p class="s-sub">Linki klikləyib sertifikatı yoxlaya bilərsiniz</p>
       </div>
-      <div class="projects-filter" role="group" aria-label="Layihə filtri">
-        <button class="filter-btn active" data-filter="all">Hamısı</button>
-        <button class="filter-btn" data-filter="security">Security</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="tool">Tool</button>
+      <div class="certs-grid">
+
+        <!-- Bu href-i öz sertifikat linkinizlə əvəz edin -->
+        <article class="cert-card" data-animate data-animate-delay="1">
+          <div class="cert-top">
+            <span class="cert-badge c-blue">eJPTv2</span>
+          </div>
+          <h3 class="cert-name">Junior Penetration Tester v2</h3>
+          <p class="cert-by">INE Security</p>
+          <p class="cert-skills">Network PT · Web Attacks · Metasploit · Pivoting</p>
+          <a href="#" class="cert-btn" rel="noopener noreferrer" target="_blank">
+            Sertifikata bax
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
+
+        <!-- Bu href-i öz sertifikat linkinizlə əvəz edin -->
+        <article class="cert-card" data-animate data-animate-delay="2">
+          <div class="cert-top">
+            <span class="cert-badge c-rose">CRTA</span>
+          </div>
+          <h3 class="cert-name">Certified Red Team Analyst</h3>
+          <p class="cert-by">CyberWarFare Labs</p>
+          <p class="cert-skills">Active Directory · Lateral Movement · Credential Harvesting</p>
+          <a href="#" class="cert-btn" rel="noopener noreferrer" target="_blank">
+            Sertifikata bax
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
+
+        <!-- Bu href-i öz sertifikat linkinizlə əvəz edin -->
+        <article class="cert-card" data-animate data-animate-delay="3">
+          <div class="cert-top">
+            <span class="cert-badge c-green">WEB-RTA</span>
+          </div>
+          <h3 class="cert-name">Web Red Team Analyst</h3>
+          <p class="cert-by">CyberWarFare Labs</p>
+          <p class="cert-skills">OWASP Top 10 · Burp Suite · Injection · API Security</p>
+          <a href="#" class="cert-btn" rel="noopener noreferrer" target="_blank">
+            Sertifikata bax
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
+
+        <!-- Bu href-i öz sertifikat linkinizlə əvəz edin -->
+        <article class="cert-card" data-animate data-animate-delay="4">
+          <div class="cert-top">
+            <span class="cert-badge c-orange">MCRTA</span>
+          </div>
+          <h3 class="cert-name">Multi-Cloud Red Team Analyst</h3>
+          <p class="cert-by">CyberWarFare Labs</p>
+          <p class="cert-skills">AWS · Azure · GCP · IAM Exploitation · Cloud Recon</p>
+          <a href="#" class="cert-btn" rel="noopener noreferrer" target="_blank">
+            Sertifikata bax
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </article>
+
+        <!-- Yeni sertifikat əlavə etmək üçün bu bloku kopyalayın -->
+
       </div>
-      <div class="projects-grid" id="projectsGrid">
+    </div>
+  </section>
 
-        <article class="project-card" data-category="security" tabindex="0">
-          <div class="project-top">
-            <div class="project-icon" aria-hidden="true">🔐</div>
-            <div class="project-links">
-              <a href="#" class="project-link" aria-label="GitHub kodu" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="#" class="project-link" aria-label="Canlı bax" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-            </div>
+  <!-- LAYİHƏLƏR -->
+  <section class="s s-alt" id="projects" aria-labelledby="h-proj">
+    <div class="container">
+      <div class="s-head" data-animate>
+        <span class="s-tag">04 /</span>
+        <h2 id="h-proj">Layihələr</h2>
+      </div>
+      <div class="proj-filter" role="group" aria-label="Filtr" data-animate>
+        <button class="f-btn active" data-filter="all">Hamısı</button>
+        <button class="f-btn" data-filter="security">Security</button>
+        <button class="f-btn" data-filter="web">Web</button>
+        <button class="f-btn" data-filter="tool">Tool</button>
+      </div>
+      <div class="proj-grid" id="projGrid">
+
+        <article class="proj-card" data-cat="security" data-animate data-animate-delay="1">
+          <div class="proj-top2">
+            <span class="proj-ico" aria-hidden="true">🔐</span>
+            <a href="#" class="gh-link" aria-label="GitHub" rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
           </div>
-          <h3 class="project-name">Web Vuln Scanner</h3>
-          <p class="project-desc">Python ilə yazılmış avtomatik web zəiflik skanerı. SQL injection, XSS, IDOR testlərini aparır.</p>
-          <div class="project-tags" aria-label="Texnologiyalar">
-            <span class="tag tag-green">Python</span>
-            <span class="tag tag-blue">Security</span>
-            <span class="tag">Requests</span>
+          <h3 class="proj-name">Web Vuln Scanner</h3>
+          <p class="proj-desc">Python ilə yazılmış avtomatik web zəiflik skanerı. SQLi, XSS, IDOR testlərini aparır.</p>
+          <div class="tags">
+            <span class="tag t-g">Python</span><span class="tag t-b">Security</span><span class="tag">Requests</span>
           </div>
         </article>
 
-        <article class="project-card featured" data-category="web" tabindex="0">
-          <div class="project-top">
-            <div class="project-icon" aria-hidden="true">🌐</div>
-            <div class="project-links">
-              <a href="#" class="project-link" aria-label="GitHub kodu" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="#" class="project-link" aria-label="Canlı bax" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-            </div>
+        <article class="proj-card" data-cat="security" data-animate data-animate-delay="2">
+          <div class="proj-top2">
+            <span class="proj-ico" aria-hidden="true">🏴</span>
+            <a href="#" class="gh-link" aria-label="GitHub" rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
           </div>
-          <span class="featured-badge">Featured</span>
-          <h3 class="project-name">SecureChat Platform</h3>
-          <p class="project-desc">E2E şifrələnmiş real-time chat tətbiqi. Flask backend, WebSocket, AES-256 şifrələmə.</p>
-          <div class="project-tags" aria-label="Texnologiyalar">
-            <span class="tag tag-green">Python</span>
-            <span class="tag tag-blue">WebSocket</span>
-            <span class="tag">AES-256</span>
+          <h3 class="proj-name">AD Recon Tool</h3>
+          <p class="proj-desc">Active Directory mühitini avtomatik xəritələyən və zəiflikləri aşkarlayan Python aləti.</p>
+          <div class="tags">
+            <span class="tag t-p">Python</span><span class="tag t-b">AD</span><span class="tag">CRTA</span>
           </div>
         </article>
 
-        <article class="project-card" data-category="tool" tabindex="0">
-          <div class="project-top">
-            <div class="project-icon" aria-hidden="true">🛠️</div>
-            <div class="project-links">
-              <a href="#" class="project-link" aria-label="GitHub kodu" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="#" class="project-link" aria-label="Canlı bax" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-            </div>
+        <article class="proj-card" data-cat="tool" data-animate data-animate-delay="3">
+          <div class="proj-top2">
+            <span class="proj-ico" aria-hidden="true">☁️</span>
+            <a href="#" class="gh-link" aria-label="GitHub" rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
           </div>
-          <h3 class="project-name">OSINT Toolkit</h3>
-          <p class="project-desc">Açıq mənbə kəşfiyyatı üçün Python alətlər toplusu. Email, domain, IP araşdırma avtomatlaşdırılmışdır.</p>
-          <div class="project-tags" aria-label="Texnologiyalar">
-            <span class="tag tag-green">Python</span>
-            <span class="tag">OSINT</span>
-            <span class="tag tag-blue">CLI</span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="web" tabindex="0">
-          <div class="project-top">
-            <div class="project-icon" aria-hidden="true">📊</div>
-            <div class="project-links">
-              <a href="#" class="project-link" aria-label="GitHub kodu" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="#" class="project-link" aria-label="Canlı bax" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-name">Network Monitor Dashboard</h3>
-          <p class="project-desc">Real-time şəbəkə monitorinq paneli. Flask + Chart.js + WebSocket ilə canlı trafik analizi.</p>
-          <div class="project-tags" aria-label="Texnologiyalar">
-            <span class="tag tag-blue">JavaScript</span>
-            <span class="tag tag-green">Flask</span>
-            <span class="tag">Chart.js</span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="security" tabindex="0">
-          <div class="project-top">
-            <div class="project-icon" aria-hidden="true">🔑</div>
-            <div class="project-links">
-              <a href="#" class="project-link" aria-label="GitHub kodu" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="#" class="project-link" aria-label="Canlı bax" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-name">Password Audit Tool</h3>
-          <p class="project-desc">Şifrə siyasəti yoxlama və zəif şifrə aşkarlama aləti. NIST standartlarına uyğun.</p>
-          <div class="project-tags" aria-label="Texnologiyalar">
-            <span class="tag tag-green">Python</span>
-            <span class="tag tag-blue">Security</span>
-            <span class="tag">NIST</span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="tool" tabindex="0">
-          <div class="project-top">
-            <div class="project-icon" aria-hidden="true">⚙️</div>
-            <div class="project-links">
-              <a href="#" class="project-link" aria-label="GitHub kodu" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="#" class="project-link" aria-label="Canlı bax" rel="noopener noreferrer" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-name">Log Analyzer CLI</h3>
-          <p class="project-desc">Server log analiz edən, şübhəli aktivlikləri aşkarlayan Python CLI aləti. Regex + ML əsaslı.</p>
-          <div class="project-tags" aria-label="Texnologiyalar">
-            <span class="tag tag-green">Python</span>
-            <span class="tag">Regex</span>
-            <span class="tag tag-blue">ML</span>
+          <h3 class="proj-name">Cloud Enum Script</h3>
+          <p class="proj-desc">AWS, Azure və GCP mühitlərini avtomatik enumerate edən, IAM zəifliklərini aşkarlayan alət.</p>
+          <div class="tags">
+            <span class="tag t-o">Python</span><span class="tag t-b">AWS</span><span class="tag">Azure</span>
           </div>
         </article>
 
@@ -393,86 +368,55 @@
   </section>
 
   <!-- ƏLAQƏ -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
+  <section class="s" id="contact" aria-labelledby="h-contact">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">04 /</span>
-        <h2 class="section-title" id="contact-title">Əlaqə</h2>
+      <div class="s-head" data-animate>
+        <span class="s-tag">05 /</span>
+        <h2 id="h-contact">Əlaqə</h2>
       </div>
       <div class="contact-grid">
-        <div class="contact-info">
-          <h3 class="contact-subtitle">Birlikdə bir şey yaradaq</h3>
-          <p class="contact-text">
-            Layihə, əməkdaşlıq və ya sadəcə salam demək istəyirsinizsə —
-            mənimlə əlaqə saxlayın. 24 saat ərzində cavab verirəm.
-          </p>
-          <div class="contact-socials">
-            <a href="mailto:email@example.com" class="social-link" aria-label="Email göndər">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              email@example.com
+        <div class="contact-left" data-animate>
+          <h3 class="contact-sub">Birlikdə işləyək</h3>
+          <p class="contact-p">Layihə, əməkdaşlıq və ya sual üçün mənimlə əlaqə saxlayın. 24 saat ərzində cavab verirəm.</p>
+          <div class="soc-list">
+            <a href="mailto:sakhavatrustamli@gmail.com" class="soc-row">
+              <span class="soc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              sakhavatrustamli@gmail.com
             </a>
-            <a href="https://github.com" class="social-link" aria-label="GitHub profili" rel="noopener noreferrer" target="_blank">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              github.com/username
+            <a href="tel:+994552821582" class="soc-row">
+              <span class="soc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              +994 55 282 15 82
             </a>
-            <a href="https://linkedin.com" class="social-link" aria-label="LinkedIn profili" rel="noopener noreferrer" target="_blank">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-              linkedin.com/in/username
+            <a href="https://github.com/Lucifer100-878" class="soc-row" rel="noopener noreferrer" target="_blank">
+              <span class="soc-i"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></span>
+              github.com/Lucifer100-878
             </a>
           </div>
         </div>
-
-        <form class="contact-form" id="contactForm" novalidate aria-label="Mesaj formu">
-          <div class="form-group">
-            <label for="contactName" class="form-label">Ad Soyad</label>
-            <input
-              type="text"
-              id="contactName"
-              name="name"
-              class="form-input"
-              placeholder="Adınızı yazın"
-              autocomplete="name"
-              maxlength="100"
-              required
-              aria-required="true"
-            />
-            <span class="form-error" id="nameError" role="alert" aria-live="polite"></span>
+        <form class="cform" id="cForm" novalidate aria-label="Mesaj formu" data-animate data-animate-delay="2">
+          <div class="cf-field">
+            <label for="cfName" class="cf-lbl">Ad Soyad</label>
+            <input type="text" id="cfName" name="name" class="cf-inp" placeholder="Adınız" autocomplete="name" maxlength="100" required aria-required="true" />
+            <span class="cf-err" id="errName" role="alert" aria-live="polite"></span>
           </div>
-          <div class="form-group">
-            <label for="contactEmail" class="form-label">Email</label>
-            <input
-              type="email"
-              id="contactEmail"
-              name="email"
-              class="form-input"
-              placeholder="email@nümunə.com"
-              autocomplete="email"
-              maxlength="200"
-              required
-              aria-required="true"
-            />
-            <span class="form-error" id="emailError" role="alert" aria-live="polite"></span>
+          <div class="cf-field">
+            <label for="cfEmail" class="cf-lbl">Email</label>
+            <input type="email" id="cfEmail" name="email" class="cf-inp" placeholder="email@nümunə.com" autocomplete="email" maxlength="200" required aria-required="true" />
+            <span class="cf-err" id="errEmail" role="alert" aria-live="polite"></span>
           </div>
-          <div class="form-group">
-            <label for="contactMessage" class="form-label">Mesaj</label>
-            <textarea
-              id="contactMessage"
-              name="message"
-              class="form-input form-textarea"
-              placeholder="Mesajınızı yazın..."
-              maxlength="2000"
-              rows="5"
-              required
-              aria-required="true"
-            ></textarea>
-            <span class="form-error" id="messageError" role="alert" aria-live="polite"></span>
-            <span class="char-counter" id="charCounter" aria-live="polite">0 / 2000</span>
+          <div class="cf-field">
+            <label for="cfMsg" class="cf-lbl">Mesaj</label>
+            <textarea id="cfMsg" name="message" class="cf-inp cf-ta" placeholder="Mesajınız..." maxlength="2000" rows="5" required aria-required="true"></textarea>
+            <div class="cf-foot">
+              <span class="cf-err" id="errMsg" role="alert" aria-live="polite"></span>
+              <span class="cf-cnt" id="cfCnt" aria-live="polite">0 / 2000</span>
+            </div>
           </div>
-          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-            Mesaj Göndər
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          <button type="submit" class="btn btn-primary btn-block" id="cfBtn">
+            Göndər
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </button>
-          <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+          <div class="cf-ok" id="cfOk" role="status" aria-live="polite" hidden>
             Mesajınız göndərildi! Tezliklə cavab verəcəyəm.
           </div>
         </form>
@@ -482,15 +426,9 @@
 
   <!-- FOOTER -->
   <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-content">
-        <p class="footer-copy">
-          &copy; <span id="footerYear"></span> Ad Soyad. Bütün hüquqlar qorunur.
-        </p>
-        <p class="footer-made">
-          Hazırlandı <span class="highlight-green">&lt;/&gt;</span> ilə
-        </p>
-      </div>
+    <div class="container footer-row">
+      <p>&copy; <span id="fyear"></span> Sakhavat Rustamli</p>
+      <p>Hazırlandı <span class="c-g fw6">&lt;/&gt;</span> ilə</p>
     </div>
   </footer>
 
